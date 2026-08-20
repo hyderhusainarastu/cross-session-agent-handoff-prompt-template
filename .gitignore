@@ -1,0 +1,26 @@
+# Filled handoffs are working documents, not repository content.
+# Keep them out unless you deliberately add one as an example.
+handoff.md
+handoff-*.md
+*.handoff.md
+
+# Local scratch
+scratch/
+drafts/
+notes-local/
+*.local.md
+
+# Environment and secrets — never commit
+.env
+.env.*
+*.pem
+*.key
+secrets/
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
