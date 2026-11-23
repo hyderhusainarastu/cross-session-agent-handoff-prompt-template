@@ -4,6 +4,19 @@ A fill-in template for the message you write when work moves from one AI-agent
 session to another — a new context window, a different repository, a different
 machine, or a different day.
 
+## Works with any assistant
+
+The template is plain Markdown. Paste the filled text as the first message of the
+receiving session in any assistant: ChatGPT, Claude (Claude.ai or Claude Code),
+Codex, Cursor, Gemini, Copilot or a local model. Nothing in it depends on a
+particular tool. `TEMPLATE.md` is already the paste version; `PROMPT.md` is an
+optional helper that asks an assistant to walk you through filling it.
+
+| Surface | How | Status |
+| --- | --- | --- |
+| ChatGPT, Claude.ai, Gemini, local models | Paste the filled `TEMPLATE.md` | not tested |
+| Claude Code, Codex, Cursor, Copilot | Paste, or point the session at `handoff.md`; repo instructions live in `AGENTS.md` | not tested |
+
 ## The problem
 
 Agent sessions end. The work does not. When you start a fresh session to carry on,
@@ -47,6 +60,9 @@ dropped have a slot they cannot be dropped from.
 | --- | --- |
 | `TEMPLATE.md` | The blank template. Copy it, fill it, paste it as the first message of the receiving session. |
 | `examples/atlas-crm-dashboard-handoff.md` | One fully worked example, entirely fictional. |
+| `check-fillins.sh` | Pre-send check: exits 1 if any `[[FILL-IN]]` marker remains in a file. |
+| `PROMPT.md` | Paste into a chat assistant to be walked through filling the template. |
+| `AGENTS.md` | Instructions for agents using or working on this repo. |
 
 ## Quick start
 
@@ -65,8 +81,10 @@ dropped have a slot they cannot be dropped from.
    copy the string, and record the file you copied it from. If you cannot find a
    source, the value goes in the "unverified" list rather than the table.
 
-4. Delete the guidance blocks (every line beginning with `>`), run the pre-send
-   checklist at the bottom, and paste the result into the new session.
+4. Delete the guidance blocks (every line beginning with `>`), run
+   `./check-fillins.sh handoff.md` (it fails while any `[[FILL-IN]]` remains),
+   work through the rest of the pre-send checklist at the bottom, and paste the
+   result into the new session.
 
 Here is what one filled row of section 3 looks like in practice, from the worked
 example:
@@ -155,12 +173,27 @@ Not worth it:
   section and then behave as if it had read none of them. The integration gate is
   the partial defence — it is checkable — but the earlier sections are not.
 
-- **No tooling.** There is no validator, no linter, no script that checks whether
-  every `[[FILL-IN]]` was replaced. The pre-send checklist is manual.
+- **Minimal tooling.** `check-fillins.sh` only detects leftover `[[FILL-IN]]`
+  markers. It cannot tell whether a value is correct or sourced. The rest of the
+  pre-send checklist is manual.
 
 - **Untested at scale.** This is a written pattern, not a measured result. There
   are no benchmarks here and no claims about how much it improves outcomes.
 
+## Related
+
+- [evidence-ledger-and-phase-handoff-convention](https://github.com/hyderhusainarastu/evidence-ledger-and-phase-handoff-convention): ledgers and phase-handoff briefs for resuming with no other context.
+- [multi-agent-orchestration-playbook](https://github.com/hyderhusainarastu/multi-agent-orchestration-playbook): see `docs/resume-runbook.md` for resuming interrupted multi-agent work.
+- [palimnote-agent-patterns](https://github.com/hyderhusainarastu/palimnote-agent-patterns): the catalog of agent patterns this belongs to.
+
+Keywords: agent handoff, prompt template, context transfer, multi-session, coding agents.
+
 ## License
 
-CC-BY-4.0. See `LICENSE`.
+CC BY 4.0. See `LICENSE`.
+
+Copyright (c) 2026 hyderhusainarastu
+
+---
+
+Part of palimnote-agent-patterns - more at https://github.com/hyderhusainarastu
