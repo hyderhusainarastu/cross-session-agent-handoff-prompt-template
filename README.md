@@ -202,7 +202,7 @@ Keywords: agent handoff, prompt template, context transfer, multi-session, codin
 
 CC BY 4.0. See `LICENSE`.
 
-Copyright (c) 2026 hyderhusainarastu
+Copyright (c) 2026 Hyder Husain Arastu
 
 ---
 
