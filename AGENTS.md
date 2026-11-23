@@ -12,7 +12,7 @@ A fill-in Markdown prompt for handing work from one AI agent session to another.
 - Never paste secrets inline. Reference them by location.
 - Never commit a filled handoff unless it is a deliberate, sanitised example.
 - If you are the receiving session: follow the de-authorization section, treat source files as winning over the handoff when they disagree, and finish by writing the return artifact the gate asks for.
-- No PROMPT.md content beyond a pointer: `TEMPLATE.md` is already the paste version.
+- `PROMPT.md` is an optional helper prompt: paste it into a chat assistant to be walked through filling `TEMPLATE.md`. `TEMPLATE.md` itself is the paste version for the receiving session.
 
 ## Working on this repo
 

@@ -64,6 +64,16 @@ dropped have a slot they cannot be dropped from.
 | `PROMPT.md` | Paste into a chat assistant to be walked through filling the template. |
 | `AGENTS.md` | Instructions for agents using or working on this repo. |
 
+## Quick start per platform
+
+None of these paths has been tested end to end; they use only paste and file read.
+
+- **ChatGPT, Claude.ai, Gemini, local models (chat UI):** paste `PROMPT.md` to be walked through filling the template, or fill `TEMPLATE.md` yourself. Paste the finished text as the first message of the new chat.
+- **Claude Code:** `cp TEMPLATE.md handoff.md`, fill it, run `./check-fillins.sh handoff.md`, then start the new session and say: "Read handoff.md and follow it." `CLAUDE.md` points to `AGENTS.md`.
+- **Codex:** same file steps; start `codex` in the repo and give the same instruction. Codex reads `AGENTS.md` automatically.
+- **Cursor:** put the filled `handoff.md` in the workspace and tell the agent to read it, or paste it into the chat. Cursor reads `AGENTS.md`.
+- **Gemini CLI and Copilot:** point the session at `handoff.md`, or paste it. `GEMINI.md` points to `AGENTS.md`.
+
 ## Quick start
 
 1. Copy the template next to the work you are handing off:
